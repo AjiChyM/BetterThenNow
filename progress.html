@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Progress - BetterThenNow</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap");
+
+      :root {
+        --primary: #00c853;
+        --dark: #121212;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        background: linear-gradient(135deg, #121212 0%, #1a1a1a 100%);
+        color: #f8f9fa;
+        line-height: 1.6;
+      }
+
+      header {
+        background: rgba(18, 18, 18, 0.98);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        border-bottom: 3px solid var(--primary);
+      }
+
+      nav {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 1rem 1.5rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 1.7rem;
+        font-weight: 700;
+        color: white;
+        text-decoration: none;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 1.8rem;
+        list-style: none;
+      }
+
+      .nav-links a {
+        color: white;
+        text-decoration: none;
+        font-weight: 500;
+      }
+
+      .nav-links a.active {
+        color: var(--primary);
+        font-weight: 600;
+      }
+
+      .points {
+        background: #1e1e1e;
+        padding: 8px 18px;
+        border-radius: 50px;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      section {
+        padding: 80px 20px;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      h2 {
+        text-align: center;
+        font-size: 2.5rem;
+        margin-bottom: 3rem;
+        color: var(--primary);
+      }
+
+      .progress-container {
+        background: #1e1e1e;
+        border-radius: 20px;
+        padding: 2.5rem;
+        margin-bottom: 3rem;
+      }
+
+      .level-info {
+        text-align: center;
+        margin-bottom: 2rem;
+      }
+
+      .progress-bar {
+        height: 18px;
+        background: #333;
+        border-radius: 999px;
+        overflow: hidden;
+        margin: 1.5rem 0;
+      }
+
+      .progress-fill {
+        height: 100%;
+        background: linear-gradient(90deg, #00c853, #64dd17);
+        width: 68%;
+        border-radius: 999px;
+        position: relative;
+      }
+
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 1.5rem;
+        margin-top: 2rem;
+      }
+
+      .stat-card {
+        background: #252525;
+        padding: 1.5rem;
+        border-radius: 16px;
+        text-align: center;
+      }
+
+      .stat-number {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: var(--primary);
+      }
+
+      .streak {
+        font-size: 3.5rem;
+        font-weight: 700;
+        color: #ffeb3b;
+        text-align: center;
+      }
+
+      footer {
+        text-align: center;
+        padding: 3rem 1.5rem;
+        background: #0a0a0a;
+        margin-top: 4rem;
+      }
+
+      @media (max-width: 768px) {
+        .nav-links {
+          gap: 1rem;
+          font-size: 0.95rem;
+        }
+        h2 {
+          font-size: 2rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <nav>
+        <a href="index.html" class="logo">
+          <svg
+            width="45"
+            height="45"
+            viewBox="0 0 60 60"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <circle cx="30" cy="30" r="28" stroke="#00c853" stroke-width="4" />
+            <path
+              d="M20 30 L28 40 L42 20"
+              stroke="#00c853"
+              stroke-width="5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          BetterThenNow
+        </a>
+        <ul class="nav-links">
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="quests.html">Quest</a></li>
+          <li><a href="progress.html" class="active">Progress</a></li>
+          <li><a href="rewards.html">Reward</a></li>
+        </ul>
+        <div class="points">⭐ <span id="point-display">245</span> Poin</div>
+      </nav>
+    </header>
+
+    <section>
+      <h2>Progress Perjalananmu</h2>
+
+      <div class="progress-container">
+        <div class="level-info">
+          <h3>Level Body Builder</h3>
+          <p style="font-size: 1.1rem; opacity: 0.9">
+            Level 2 • 68% menuju Level 3
+          </p>
+        </div>
+
+        <div class="progress-bar">
+          <div class="progress-fill"></div>
+        </div>
+
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.95rem;
+            opacity: 0.8;
+          "
+        >
+          <span>Level 2</span>
+          <span>Level 3</span>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-number">12</div>
+          <p>Hari Streak 🔥</p>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">27</div>
+          <p>Quest Selesai</p>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">245</div>
+          <p>Total Poin</p>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">68%</div>
+          <p>Target Bulan Ini</p>
+        </div>
+      </div>
+
+      <div style="margin-top: 4rem; text-align: center">
+        <h3 style="margin-bottom: 1.5rem">🏆 Pencapaian Terbaru</h3>
+        <p
+          style="
+            background: #1e1e1e;
+            padding: 1.5rem;
+            border-radius: 12px;
+            display: inline-block;
+          "
+        >
+          <strong>+80 Poin</strong> dari Quest Push Day kemarin
+        </p>
+      </div>
+    </section>
+
+    <footer>
+      <p>&copy; 2026 BetterThenNow • Kamu sudah lebih baik dari kemarin</p>
+      <p style="margin-top: 10px; opacity: 0.7">
+        Total Poin: <strong>245</strong>
+      </p>
+    </footer>
+
+    <script>
+      // Update poin secara dinamis (bisa dikembangkan lebih lanjut)
+      let totalPoints = 245;
+
+      function addPoints(amount) {
+        totalPoints += amount;
+        document.getElementById("point-display").textContent = totalPoints;
+        alert(
+          `🎉 Kamu mendapatkan +${amount} poin! Total sekarang: ${totalPoints}`,
+        );
+      }
+    </script>
+  </body>
+</html>

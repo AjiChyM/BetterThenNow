@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reward - BetterThenNow</title>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap");
+
+      :root {
+        --primary: #00c853;
+        --dark: #121212;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        background: linear-gradient(135deg, #121212 0%, #1a1a1a 100%);
+        color: #f8f9fa;
+        line-height: 1.6;
+      }
+
+      header {
+        background: rgba(18, 18, 18, 0.98);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        border-bottom: 3px solid var(--primary);
+      }
+
+      nav {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 1rem 1.5rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 1.7rem;
+        font-weight: 700;
+        color: white;
+        text-decoration: none;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 1.8rem;
+        list-style: none;
+      }
+
+      .nav-links a {
+        color: white;
+        text-decoration: none;
+        font-weight: 500;
+      }
+
+      .nav-links a.active {
+        color: var(--primary);
+        font-weight: 600;
+      }
+
+      .points {
+        background: #1e1e1e;
+        padding: 8px 18px;
+        border-radius: 50px;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      section {
+        padding: 80px 20px;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      h2 {
+        text-align: center;
+        font-size: 2.5rem;
+        margin-bottom: 3rem;
+        color: var(--primary);
+      }
+
+      .rewards-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 2rem;
+      }
+
+      .reward-card {
+        background: #1e1e1e;
+        border-radius: 20px;
+        overflow: hidden;
+        transition: all 0.3s;
+        border: 2px solid #333;
+      }
+
+      .reward-card:hover {
+        transform: translateY(-12px);
+        border-color: var(--primary);
+        box-shadow: 0 15px 30px rgba(0, 200, 83, 0.2);
+      }
+
+      .reward-header {
+        background: linear-gradient(135deg, #00c853, #64dd17);
+        color: black;
+        padding: 1.2rem;
+        text-align: center;
+        font-weight: 700;
+      }
+
+      .reward-body {
+        padding: 1.8rem;
+      }
+
+      .points-required {
+        background: #252525;
+        padding: 8px 16px;
+        border-radius: 50px;
+        display: inline-block;
+        font-size: 1rem;
+        margin: 1rem 0;
+      }
+
+      .btn {
+        width: 100%;
+        padding: 14px;
+        background: var(--primary);
+        color: black;
+        border: none;
+        border-radius: 50px;
+        font-weight: 600;
+        cursor: pointer;
+        font-size: 1.05rem;
+        transition: all 0.3s;
+      }
+
+      .btn:disabled {
+        background: #555;
+        color: #aaa;
+        cursor: not-allowed;
+      }
+
+      .btn:hover:not(:disabled) {
+        transform: scale(1.05);
+      }
+
+      footer {
+        text-align: center;
+        padding: 3rem 1.5rem;
+        background: #0a0a0a;
+        margin-top: 4rem;
+      }
+
+      @media (max-width: 768px) {
+        .nav-links {
+          gap: 1rem;
+          font-size: 0.95rem;
+        }
+        .rewards-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <nav>
+        <a href="index.html" class="logo">
+          <svg
+            width="45"
+            height="45"
+            viewBox="0 0 60 60"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <circle cx="30" cy="30" r="28" stroke="#00c853" stroke-width="4" />
+            <path
+              d="M20 30 L28 40 L42 20"
+              stroke="#00c853"
+              stroke-width="5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+          BetterThenNow
+        </a>
+        <ul class="nav-links">
+          <li><a href="index.html">Beranda</a></li>
+          <li><a href="quests.html">Quest</a></li>
+          <li><a href="progress.html">Progress</a></li>
+          <li><a href="rewards.html" class="active">Reward</a></li>
+        </ul>
+        <div class="points">⭐ <span id="point-display">245</span> Poin</div>
+      </nav>
+    </header>
+
+    <section>
+      <h2>Reward yang Menanti Kamu</h2>
+      <p style="text-align: center; margin-bottom: 3rem; opacity: 0.9">
+        Gunakan poinmu untuk mendapatkan hadiah nyata
+      </p>
+
+      <div class="rewards-grid">
+        <!-- Reward 1 -->
+        <div class="reward-card">
+          <div class="reward-header">🛍️ Voucher Shopee</div>
+          <div class="reward-body">
+            <h3>Rp150.000</h3>
+            <div class="points-required">150 Poin</div>
+            <p style="margin: 1rem 0">
+              Voucher belanja Shopee senilai Rp150.000
+            </p>
+            <button onclick="claimReward(150, this)" class="btn">
+              Claim Reward
+            </button>
+          </div>
+        </div>
+
+        <!-- Reward 2 -->
+        <div class="reward-card">
+          <div class="reward-header">🏋️ Membership Gym</div>
+          <div class="reward-body">
+            <h3>1 Bulan</h3>
+            <div class="points-required">450 Poin</div>
+            <p style="margin: 1rem 0">Membership 1 bulan di gym pilihanmu</p>
+            <button onclick="claimReward(450, this)" class="btn" disabled>
+              Belum Cukup Poin
+            </button>
+          </div>
+        </div>
+
+        <!-- Reward 3 -->
+        <div class="reward-card">
+          <div class="reward-header">🥤 Protein Powder</div>
+          <div class="reward-body">
+            <h3>Sample Pack</h3>
+            <div class="points-required">80 Poin</div>
+            <p style="margin: 1rem 0">Sample Protein Powder (Whey / Isolate)</p>
+            <button onclick="claimReward(80, this)" class="btn">
+              Claim Reward
+            </button>
+          </div>
+        </div>
+
+        <!-- Reward 4 -->
+        <div class="reward-card">
+          <div class="reward-header">👕 Merch BetterThenNow</div>
+          <div class="reward-body">
+            <h3>T-Shirt</h3>
+            <div class="points-required">320 Poin</div>
+            <p style="margin: 1rem 0">
+              Kaos resmi BetterThenNow (Limited Edition)
+            </p>
+            <button onclick="claimReward(320, this)" class="btn">
+              Claim Reward
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>&copy; 2026 BetterThenNow • Tukarkan poinmu menjadi motivasi nyata</p>
+      <p style="margin-top: 10px; opacity: 0.7">
+        Total Poin Kamu: <strong id="footer-points">245</strong>
+      </p>
+    </footer>
+
+    <script>
+      let totalPoints = 245;
+
+      function updatePoints() {
+        document.getElementById("point-display").textContent = totalPoints;
+        document.getElementById("footer-points").textContent = totalPoints;
+      }
+
+      function claimReward(requiredPoints, button) {
+        if (totalPoints >= requiredPoints) {
+          totalPoints -= requiredPoints;
+          updatePoints();
+
+          button.textContent = "✅ Sudah Di-Claim";
+          button.disabled = true;
+          button.style.background = "#555";
+
+          alert(
+            `🎉 Selamat! Reward berhasil di-claim.\nPoin tersisa: ${totalPoints}`,
+          );
+        } else {
+          alert("❌ Poin kamu belum cukup untuk reward ini.");
+        }
+      }
+
+      // Inisialisasi
+      window.onload = updatePoints;
+    </script>
+  </body>
+</html>

@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quest - BetterThenNow</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+        
+        :root {
+            --primary: #00c853;
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #121212, #1a1a1a);
+            color: #f8f9fa;
+        }
+        
+        header {
+            background: rgba(18,18,18,0.98);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 3px solid var(--primary);
+        }
+        
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: white;
+            text-decoration: none;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 1.8rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .nav-links a.active { color: var(--primary); font-weight: 600; }
+        
+        .points {
+            background: #1e1e1e;
+            padding: 8px 18px;
+            border-radius: 50px;
+            font-weight: 600;
+        }
+        
+        section { padding: 80px 20px; max-width: 1200px; margin: 0 auto; }
+        
+        h2 { text-align: center; font-size: 2.5rem; margin-bottom: 1rem; color: var(--primary); }
+        .subtitle { text-align: center; opacity: 0.8; margin-bottom: 3rem; }
+        
+        .quests-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+        
+        .quest-card {
+            background: #1e1e1e;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 2px solid #333;
+            transition: all 0.3s;
+        }
+        
+        .quest-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-10px);
+        }
+        
+        .quest-body { padding: 1.8rem; }
+        
+        .points-reward {
+            background: rgba(0, 200, 83, 0.2);
+            color: var(--primary);
+            padding: 6px 14px;
+            border-radius: 50px;
+            font-weight: 600;
+            display: inline-block;
+            margin: 1rem 0;
+        }
+        
+        .upload-area {
+            border: 2px dashed var(--primary);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: all 0.3s;
+        }
+        
+        .upload-area:hover {
+            background: rgba(0, 200, 83, 0.1);
+        }
+        
+        .preview {
+            max-width: 100%;
+            max-height: 280px;
+            margin-top: 10px;
+            border-radius: 12px;
+            display: none;
+        }
+        
+        .btn {
+            width: 100%;
+            padding: 14px;
+            background: var(--primary);
+            color: black;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 3rem 1.5rem;
+            background: #0a0a0a;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html" class="logo">
+                <svg width="45" height="45" viewBox="0 0 60 60" fill="none"><circle cx="30" cy="30" r="28" stroke="#00c853" stroke-width="4"/><path d="M20 30 L28 40 L42 20" stroke="#00c853" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                BetterThenNow
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="quests.html" class="active">Quest</a></li>
+                <li><a href="progress.html">Progress</a></li>
+                <li><a href="rewards.html">Reward</a></li>
+            </ul>
+            <div class="points">⭐ <span id="point-display">245</span> Poin</div>
+        </nav>
+    </header>
+
+    <section>
+        <h2>Quest Hari Ini</h2>
+        <p class="subtitle">Pilih dan selesaikan quest untuk mengembangkan dirimu</p>
+        
+        <div class="quests-grid">
+            <!-- Quest 1 -->
+            <div class="quest-card">
+                <div class="quest-body">
+                    <h3>🏋️ Push Day Workout</h3>
+                    <p>Latihan dada, bahu, dan tricep (minimal 4 exercise)</p>
+                    <div class="points-reward">+80 Poin</div>
+                    <div class="upload-area" onclick="triggerUpload(1)">📸 Upload foto latihan</div>
+                    <input type="file" id="upload1" accept="image/*" style="display:none;" onchange="handleUpload(event, 1, 80)">
+                    <img id="preview1" class="preview" alt="Preview">
+                    <button id="btn1" onclick="submitQuest(1, 80)" class="btn" style="display:none;">Submit Quest</button>
+                </div>
+            </div>
+
+            <!-- Quest 2 -->
+            <div class="quest-card">
+                <div class="quest-body">
+                    <h3>🥗 Nutrition Challenge</h3>
+                    <p>Makan protein tinggi + sayur di setiap makanan</p>
+                    <div class="points-reward">+60 Poin</div>
+                    <div class="upload-area" onclick="triggerUpload(2)">📸 Upload foto meal</div>
+                    <input type="file" id="upload2" accept="image/*" style="display:none;" onchange="handleUpload(event, 2, 60)">
+                    <img id="preview2" class="preview" alt="Preview">
+                    <button id="btn2" onclick="submitQuest(2, 60)" class="btn" style="display:none;">Submit Quest</button>
+                </div>
+            </div>
+
+            <!-- Quest 3 -->
+            <div class="quest-card">
+                <div class="quest-body">
+                    <h3>🚶‍♂️ 10.000 Steps</h3>
+                    <p>Capai minimal 10.000 langkah hari ini</p>
+                    <div class="points-reward">+50 Poin</div>
+                    <div class="upload-area" onclick="triggerUpload(3)">📸 Upload screenshot health app</div>
+                    <input type="file" id="upload3" accept="image/*" style="display:none;" onchange="handleUpload(event, 3, 50)">
+                    <img id="preview3" class="preview" alt="Preview">
+                    <button id="btn3" onclick="submitQuest(3, 50)" class="btn" style="display:none;">Submit Quest</button>
+                </div>
+            </div>
+
+            <!-- Quest 4 -->
+            <div class="quest-card">
+                <div class="quest-body">
+                    <h3>📖 Read 30 Minutes</h3>
+                    <p>Baca buku / artikel pengembangan diri minimal 30 menit</p>
+                    <div class="points-reward">+45 Poin</div>
+                    <div class="upload-area" onclick="triggerUpload(4)">📸 Upload foto buku / screen</div>
+                    <input type="file" id="upload4" accept="image/*" style="display:none;" onchange="handleUpload(event, 4, 45)">
+                    <img id="preview4" class="preview" alt="Preview">
+                    <button id="btn4" onclick="submitQuest(4, 45)" class="btn" style="display:none;">Submit Quest</button>
+                </div>
+            </div>
+
+            <!-- Quest 5 -->
+            <div class="quest-card">
+                <div class="quest-body">
+                    <h3>💧 Minum 3 Liter Air</h3>
+                    <p>Minum minimal 3 liter air putih dalam sehari</p>
+                    <div class="points-reward">+40 Poin</div>
+                    <div class="upload-area" onclick="triggerUpload(5)">📸 Upload foto botol / tracker</div>
+                    <input type="file" id="upload5" accept="image/*" style="display:none;" onchange="handleUpload(event, 5, 40)">
+                    <img id="preview5" class="preview" alt="Preview">
+                    <button id="btn5" onclick="submitQuest(5, 40)" class="btn" style="display:none;">Submit Quest</button>
+                </div>
+            </div>
+
+            <!-- Quest 6 -->
+            <div class="quest-card">
+                <div class="quest-body">
+                    <h3>🧘‍♂️ 10 Menit Meditation</h3>
+                    <p>Meditasi atau breathing exercise 10 menit</p>
+                    <div class="points-reward">+55 Poin</div>
+                    <div class="upload-area" onclick="triggerUpload(6)">📸 Upload screenshot timer</div>
+                    <input type="file" id="upload6" accept="image/*" style="display:none;" onchange="handleUpload(event, 6, 55)">
+                    <img id="preview6" class="preview" alt="Preview">
+                    <button id="btn6" onclick="submitQuest(6, 55)" class="btn" style="display:none;">Submit Quest</button>
+                </div>
+            </div>
+
+            <!-- Quest 7 -->
+            <div class="quest-card">
+                <div class="quest-body">
+                    <h3>🛌 Tidur Sebelum Jam 11 Malam</h3>
+                    <p>Tidur sebelum pukul 23:00</p>
+                    <div class="points-reward">+70 Poin</div>
+                    <div class="upload-area" onclick="triggerUpload(7)">📸 Upload screenshot jam tidur</div>
+                    <input type="file" id="upload7" accept="image/*" style="display:none;" onchange="handleUpload(event, 7, 70)">
+                    <img id="preview7" class="preview" alt="Preview">
+                    <button id="btn7" onclick="submitQuest(7, 70)" class="btn" style="display:none;">Submit Quest</button>
+                </div>
+            </div>
+
+            <!-- Quest 8 -->
+            <div class="quest-card">
+                <div class="quest-body">
+                    <h3>✍️ Journaling</h3>
+                    <p>Tulis 3 hal yang kamu syukuri hari ini</p>
+                    <div class="points-reward">+35 Poin</div>
+                    <div class="upload-area" onclick="triggerUpload(8)">📸 Upload foto jurnal</div>
+                    <input type="file" id="upload8" accept="image/*" style="display:none;" onchange="handleUpload(event, 8, 35)">
+                    <img id="preview8" class="preview" alt="Preview">
+                    <button id="btn8" onclick="submitQuest(8, 35)" class="btn" style="display:none;">Submit Quest</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 BetterThenNow • Semangat transformasi dirimu!</p>
+        <p>Total Poin: <strong id="footer-points">245</strong></p>
+    </footer>
+
+    <script>
+        let totalPoints = 245;
+        
+        function updatePoints() {
+            document.getElementById('point-display').textContent = totalPoints;
+            document.getElementById('footer-points').textContent = totalPoints;
+        }
+        
+        function triggerUpload(id) {
+            document.getElementById(`upload${id}`).click();
+        }
+        
+        function handleUpload(event, id, points) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const preview = document.getElementById(`preview${id}`);
+                    preview.src = e.target.result;
+                    preview.style.display = 'block';
+                    document.getElementById(`btn${id}`).style.display = 'block';
+                }
+                reader.readAsDataURL(file);
+            }
+        }
+        
+        function submitQuest(id, points) {
+            if (confirm(`Kirim bukti ini dan dapatkan +${points} poin?`)) {
+                totalPoints += points;
+                updatePoints();
+                
+                alert(`🎉 Quest berhasil diselesaikan!\n+${points} poin telah ditambahkan!`);
+                
+                // Nonaktifkan card setelah selesai
+                const card = document.querySelectorAll('.quest-card')[id-1];
+                card.style.opacity = "0.75";
+                card.style.pointerEvents = "none";
+            }
+        }
+        
+        window.onload = updatePoints;
+    </script>
+</body>
+</html>
